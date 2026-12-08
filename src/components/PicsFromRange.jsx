@@ -30,7 +30,7 @@ const PicsFromRange = () => {
                         {imagesData.map((singleImageData, idx) => {
                             return <PicSlide
                                 key={idx}
-                                slideNumber={idx+1}
+                                slideNumber={idx + 1}
                                 totalItems={imagesData.length}
                                 singleImageData={singleImageData}
                             />

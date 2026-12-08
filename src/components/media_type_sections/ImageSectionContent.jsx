@@ -13,7 +13,7 @@ const ImageSectionContent = ({ imageData }) => {
     const showMaximizedPic = () => {
         const maximizedPic = document.getElementById('maximizedPic');
 
-        setMaximizedPicURL(imageData.url);
+        setMaximizedPicURL(imageData.hdurl);
         maximizedPic.classList.add('showMaximizedPic');
     }
 
@@ -31,7 +31,7 @@ const ImageSectionContent = ({ imageData }) => {
     return (
         <>
             <div className={`${imageSecWidth} ${imageSecHeight} rounded-lg`}>
-                <img src={imageData.url} alt="image" className='w-full h-full rounded-lg object-cover cursor-pointer' onClick={() => showMaximizedPic()} />
+                <img src={imageData.hdurl} alt="image" className='w-full h-full rounded-lg object-cover cursor-pointer' onClick={() => showMaximizedPic()} />
             </div>
 
             <div className={`${itemsSecWidth} ${itemsSecHeight} flex flex-col ${itemsAlign} justify-start ${itemsGap}`}>
