@@ -23,6 +23,11 @@ const PicSectionContent = ({ imageData, slideNumber, totalItems }) => {
 
     }, [screenWidth]);
 
+    function htmlToText(html) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        return doc.body.textContent.trim();
+    }
+
     const flexDir = screenWidth < 450 ? "flex-col gap-2" : "";
 
     return (
@@ -51,12 +56,12 @@ const PicSectionContent = ({ imageData, slideNumber, totalItems }) => {
             </div>
 
             <div className='w-full overflow-y-scroll explanationBox'>
-                <p className='text-white image-explanation pr-2 text-justify'>{imageData.explanation}</p>
+                <p className='text-white image-explanation pr-2 text-justify'>{htmlToText(imageData.explanation)}</p>
             </div>
 
             <div className='w-full mt-auto flex items-center justify-center p-1'>
                 {imageData.copyright ? (
-                    <p className='text-white image-info-text'>Copyright &copy; {imageData.copyright}</p>
+                    <p className='text-white image-info-text'>Copyright &copy; {htmlToText(imageData.copyright)}</p>
                 ) : (
                     <p className='text-white image-info-text'>This file is copyright free</p>
                 )}
