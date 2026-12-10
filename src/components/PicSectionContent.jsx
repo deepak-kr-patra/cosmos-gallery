@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import ImageSectionContent from './media_type_sections/ImageSectionContent';
 import VideoSectionContent from './media_type_sections/VideoSectionContent';
 import useScreenWidth from '../zustand/useScreenWidth'
@@ -25,6 +25,19 @@ const PicSectionContent = ({ imageData, slideNumber, totalItems }) => {
 
     function htmlToText(html) {
         const doc = new DOMParser().parseFromString(html, "text/html");
+
+        // Remove the initial "Explanation:" label
+        const firstStrong = doc.querySelector("strong");
+
+        if (firstStrong?.textContent.trim() === "Explanation:") {
+            firstStrong.remove();
+        }
+
+        // Preserve line breaks
+        doc.querySelectorAll("br").forEach(br => {
+            br.replaceWith("\n");
+        });
+
         return doc.body.textContent.trim();
     }
 
@@ -56,7 +69,7 @@ const PicSectionContent = ({ imageData, slideNumber, totalItems }) => {
             </div>
 
             <div className='w-full overflow-y-scroll explanationBox'>
-                <p className='text-white image-explanation pr-2 text-justify'>{htmlToText(imageData.explanation)}</p>
+                <p className='text-white image-explanation pr-2 text-justify' style={{ whiteSpace: "pre-line" }}>{htmlToText(imageData.explanation)}</p>
             </div>
 
             <div className='w-full mt-auto flex items-center justify-center p-1'>
